@@ -1,0 +1,95 @@
+{
+  "WFQuickActionSurfaces" : [
+
+  ],
+  "WFWorkflowActions" : [
+    {
+      "WFWorkflowActionIdentifier" : "com.tharwaty.tharwaty.RecordBankMessageIntent",
+      "WFWorkflowActionParameters" : {
+        "AppIntentDescriptor" : {
+          "AppIntentIdentifier" : "RecordBankMessageIntent",
+          "BundleIdentifier" : "com.tharwaty.tharwaty",
+          "Name" : "Tharwaty",
+          "TeamIdentifier" : "86UM42R8YN"
+        },
+        "messageText" : {
+          "Value" : {
+            "attachmentsByRange" : {
+              "{0, 1}" : {
+                "Type" : "ExtensionInput"
+              }
+            },
+            "string" : "￼"
+          },
+          "WFSerializationType" : "WFTextTokenString"
+        },
+        "UUID" : "ABF59FE4-EE9A-42AC-A3F2-A7F50E402295"
+      }
+    }
+  ],
+  "WFWorkflowClientVersion" : "5037.111",
+  "WFWorkflowHasOutputFallback" : false,
+  "WFWorkflowHasShortcutInputVariables" : true,
+  "WFWorkflowIcon" : {
+    "WFWorkflowIconGlyphNumber" : 61440,
+    "WFWorkflowIconStartColor" : 1440408063
+  },
+  "WFWorkflowImportQuestions" : [
+
+  ],
+  "WFWorkflowInputContentItemClasses" : [
+    "WFAppContentItem",
+    "WFAppStoreAppContentItem",
+    "WFArticleContentItem",
+    "WFContactContentItem",
+    "WFDateContentItem",
+    "WFEmailAddressContentItem",
+    "WFFolderContentItem",
+    "WFGenericFileContentItem",
+    "WFImageContentItem",
+    "WFiTunesProductContentItem",
+    "WFLocationContentItem",
+    "WFDCMapsLinkContentItem",
+    "WFAVAssetContentItem",
+    "WFPDFContentItem",
+    "WFPhoneNumberContentItem",
+    "WFRichTextContentItem",
+    "WFSafariWebPageContentItem",
+    "WFStringContentItem",
+    "WFURLContentItem"
+  ],
+  "WFWorkflowMinimumClientVersion" : 900,
+  "WFWorkflowMinimumClientVersionString" : "900",
+  "WFWorkflowOutputContentItemClasses" : [
+
+  ],
+  "WFWorkflowTriggers" : [
+    {
+      "WFTriggerIdentifier" : "WFMessageTrigger",
+      "WFTriggerSerializedParameters" : {
+        "WFMessageConditions" : {
+          "Value" : {
+            "WFActionParameterFilterPrefix" : 1,
+            "WFActionParameterFilterTemplates" : [
+              {
+                "Operator" : 1,
+                "Property" : "Message",
+                "Removable" : false,
+                "Values" : {
+                  "Text" : "SR"
+                }
+              }
+            ],
+            "WFContentPredicateBoundedDate" : false
+          },
+          "WFSerializationType" : "WFContentPredicateTableTemplate"
+        }
+      },
+      "WFTriggerUUID" : "D3B9A051-3092-422E-9B91-045EC6E98602"
+    }
+  ],
+  "WFWorkflowTypes" : [
+    "Watch",
+    "WFWorkflowTypeShowInSearch"
+  ]
+}
