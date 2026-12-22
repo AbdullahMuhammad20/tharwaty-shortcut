@@ -4,8 +4,12 @@
 Reads capture/template.json (a working shortcut: a Message trigger plus the
 Tharwaty "Record bank message" action, Message text = Shortcut Input) and
 capture/countries.json (country code -> keywords the banks there write in
-their messages). For each country it writes capture/<CC>.shortcut with ONE
-Message trigger that fires when the message contains ANY of the keywords.
+their messages). For each country it writes capture/<CC>.shortcut with one
+Message trigger PER keyword, each "Message contains <keyword>".
+
+iOS accepts only ONE "Message contains" condition per Message trigger: extra
+conditions show in red on the iPhone and the trigger never fires (tested
+22 Dec 2026), so each keyword gets its own trigger.
 
 Adding a country = one line in countries.json, then run (macOS only, needs
 the `shortcuts` command):  python3 tools/make_capture.py
@@ -17,15 +21,18 @@ CAP = os.path.join(ROOT, "capture")
 
 def build(template, words):
     sc = json.loads(json.dumps(template))
-    trig = sc["WFWorkflowTriggers"][0]
-    cond = trig["WFTriggerSerializedParameters"]["WFMessageConditions"]["Value"]
-    cond["WFActionParameterFilterPrefix"] = 0  # 0 = Any, 1 = All
-    cond["WFActionParameterFilterTemplates"] = [
-        {"Operator": 1, "Property": "Message", "Removable": i > 0, "Values": {"Text": w}}
-        for i, w in enumerate(words)
-    ]
-    trig["WFTriggerUUID"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "tharwaty-capture:" + ",".join(words))).upper()
-    sc["WFWorkflowTriggers"] = [trig]
+    base = sc["WFWorkflowTriggers"][0]
+    triggers = []
+    for w in words:
+        trig = json.loads(json.dumps(base))
+        cond = trig["WFTriggerSerializedParameters"]["WFMessageConditions"]["Value"]
+        cond["WFActionParameterFilterPrefix"] = 1
+        cond["WFActionParameterFilterTemplates"] = [
+            {"Operator": 1, "Property": "Message", "Removable": False, "Values": {"Text": w}}
+        ]
+        trig["WFTriggerUUID"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "tharwaty-capture:" + w)).upper()
+        triggers.append(trig)
+    sc["WFWorkflowTriggers"] = triggers
     return sc
 
 def main():
