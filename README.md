@@ -2,8 +2,9 @@ The official iPhone Shortcut for the Tharwaty app.
 
 ## Live capture shortcuts (one per country)
 
-`capture/<CC>.shortcut` — signed "Tharwaty Capture" shortcuts: a Message
-trigger ("message contains any of the country's keywords") plus Tharwaty's
+`capture/<CC>.shortcut` — signed "Tharwaty Capture" shortcuts: one Message
+trigger per keyword ("message contains <keyword>"; iOS allows only one
+condition per trigger) plus Tharwaty's
 "Record bank message" action. After adding one, the user opens it and turns
 on **Automation** once.
 
